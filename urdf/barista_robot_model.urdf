@@ -50,9 +50,9 @@
                      iyy="${m*(3*r*r+h*h)/12}" iyz="0"
                      izz="${m*r*r/2}"
             -->
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+            <inertia ixx="0.14884624999999999" ixy="0" ixz="0"
+                     iyy="0.14884624999999999" iyz="0"
+                     izz="0.23762999999999998"
             />
         </inertial>
     </link>
@@ -70,7 +70,7 @@
         <!-- TO DO: Add collision tag -->
         <collision>
             <geometry>
-                <sphere radius="0.0352" />
+                <cylinder radius="0.0352" length="0.0206"/>
             </geometry>
             <origin xyz="0 0 0" rpy="1.57 0 0" />
         </collision>
@@ -82,9 +82,9 @@
                      iyy="${m*(3*r*r+h*h)/12}" iyz="0"
                      izz="${m*r*r/2}"
             -->
-            <inertia ixx="0.00049375" ixy="0" ixz="0"
-                     iyy="0.00049375" iyz="0"
-                     izz="0.0009375"
+            <inertia ixx="0.00103537" ixy="0" ixz="0"
+                     iyy="0.00103537" iyz="0"
+                     izz="0.00185856"
             />
         </inertial>
     </link>
@@ -115,7 +115,7 @@
         <!-- TO DO: Add collision tag -->
         <collision>
             <geometry>
-                <sphere radius="0.0352" />
+                <cylinder radius="0.0352" length="0.0206"/>
             </geometry>
             <origin xyz="0 0 0" rpy="1.57 0 0" />
         </collision>
@@ -127,9 +127,9 @@
                      iyy="${m*(3*r*r+h*h)/12}" iyz="0"
                      izz="${m*r*r/2}"
             -->
-            <inertia ixx="0.00049375" ixy="0" ixz="0"
-                     iyy="0.00049375" iyz="0"
-                     izz="0.0009375"
+            <inertia ixx="0.00103537" ixy="0" ixz="0"
+                     iyy="0.00103537" iyz="0"
+                     izz="0.00185856"
             />
         </inertial>
     </link>
@@ -171,9 +171,9 @@
             <!-- ixx="${m*r*r*2/5}" ixy="0" ixz="0"
                      iyy="${m*r*r*2/5}" iyz="0"
                      izz="${m*r*r*2/5}"-->
-            <inertia ixx="0.0005" ixy="0" ixz="0"
-                     iyy="0.0005" iyz="0"
-                     izz="0.0005"/>
+            <inertia ixx="0.000991232" ixy="0" ixz="0"
+                     iyy="0.000991232" iyz="0"
+                     izz="0.000991232"/>
         </inertial>
     </link>
 
@@ -210,9 +210,9 @@
         <inertial>
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
-            <inertia ixx="0.0005" ixy="0" ixz="0"
-                     iyy="0.0005" iyz="0"
-                     izz="0.0005"/>
+            <inertia ixx="0.000991232" ixy="0" ixz="0"
+                     iyy="0.000991232" iyz="0"
+                     izz="0.000991232"/>
         </inertial>
     </link>
 
@@ -275,9 +275,9 @@
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
            
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+            <inertia ixx="0.008116666666666666" ixy="0" ixz="0"
+                     iyy="0.008116666666666666" iyz="0"
+                     izz="0.0001"
             />
         </inertial>
     </link>
@@ -301,9 +301,9 @@
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+            <inertia ixx="0.008116666666666666" ixy="0" ixz="0"
+                     iyy="0.008116666666666666" iyz="0"
+                     izz="0.0001"
             />
         </inertial>
     </link>
@@ -327,13 +327,13 @@
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
            
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+            <inertia ixx="0.008116666666666666" ixy="0" ixz="0"
+                     iyy="0.008116666666666666" iyz="0"
+                     izz="0.0001"
             />
         </inertial>
     </link>
-     <link name="right_back_rod">
+    <link name="right_back_rod">
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -353,9 +353,9 @@
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
            
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+           <inertia ixx="0.008116666666666666" ixy="0" ixz="0"
+                     iyy="0.008116666666666666" iyz="0"
+                     izz="0.0001"
             />
         </inertial>
     </link>
@@ -411,9 +411,9 @@
             <mass value="10"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
            
-            <inertia ixx="0.346875" ixy="0" ixz="0"
-                     iyy="0.346875" iyz="0"
-                     izz="0.46875"
+            <inertia ixx="0.07075" ixy="0" ixz="0"
+                     iyy="0.07075" iyz="0"
+                     izz="0.128"
             />
         </inertial>
     </link>
@@ -566,5 +566,4 @@
             </ray>
         </sensor>
     </gazebo>
-
 </robot>
