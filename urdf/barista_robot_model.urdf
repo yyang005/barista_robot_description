@@ -16,12 +16,11 @@
     </link>
 
     <joint name="base_link_base_joint" type="fixed">
-        <!-- TO DO: Define axis (if needed) -->
-        <!-- TO DO: Define origin -->
+       
         <origin xyz="0 0 0" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
+        
         <parent link="base_footprint"/>
-        <!-- TO DO: Define child -->
+       
         <child link="base_link"/>
     </joint>
 
@@ -59,7 +58,6 @@
 
     <!-- Left wheel link -->
     <link name="left_wheel">
-        <!-- TO DO: Add visual tag -->
         <visual>
             <origin xyz="0 0 0" rpy="1.57 0 0"/>
             <geometry>
@@ -67,14 +65,14 @@
             </geometry>
             <material name="red" />
         </visual>
-        <!-- TO DO: Add collision tag -->
+       
         <collision>
             <geometry>
                 <cylinder radius="0.0352" length="0.0206"/>
             </geometry>
             <origin xyz="0 0 0" rpy="1.57 0 0" />
         </collision>
-        <!-- TO DO: Add inertial tag -->
+        
         <inertial>
             <mass value="3"/>
             <origin xyz="0 0 0" rpy="1.57 0 0"/>
@@ -90,21 +88,18 @@
     </link>
 
     <!-- Joint connecting base_link and left_wheel -->
-    <!-- TO DO: Set correct joint type -->
     <joint name="base_link_left_wheel_joint" type="continuous">
-        <!-- TO DO: Define axis (if needed) -->
         <axis xyz="0 1 0" />
-        <!-- TO DO: Define origin -->
+        
         <origin xyz="0 0.128 -0.0775" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
+        
         <parent link ="base_link"/>
-        <!-- TO DO: Define child -->
+        
         <child link ="left_wheel"/>
     </joint>
 
     <!-- Right wheel link -->
     <link name="right_wheel">
-         <!-- TO DO: Add visual tag -->
         <visual>
             <origin xyz="0 0 0" rpy="1.57 0 0"/>
             <geometry>
@@ -112,14 +107,14 @@
             </geometry>
             <material name="red" />
         </visual>
-        <!-- TO DO: Add collision tag -->
+        
         <collision>
             <geometry>
                 <cylinder radius="0.0352" length="0.0206"/>
             </geometry>
             <origin xyz="0 0 0" rpy="1.57 0 0" />
         </collision>
-        <!-- TO DO: Add inertial tag -->
+       
         <inertial>
             <mass value="3"/>
             <origin xyz="0 0 0" rpy="1.57 0 0"/>
@@ -135,21 +130,19 @@
     </link>
 
     <!-- Joint connecting base_link and right_wheel -->
-    <!-- TO DO: Set correct joint type -->
     <joint name="base_link_right_wheel_joint" type="continuous">
         <!-- TO DO: Define axis (if needed) -->
         <axis xyz="0 1 0" />
-        <!-- TO DO: Define origin -->
+        
         <origin xyz="0 -0.128 -0.0775" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
+       
         <parent link ="base_link"/>
-        <!-- TO DO: Define child -->
+        
         <child link ="right_wheel"/>
     </joint>
 
     <!-- Front caster -->
     <link name="front_caster">
-        <!-- TO DO: Add visual tag -->
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -157,14 +150,14 @@
             </geometry>
             <material name="gray" />
         </visual>
-        <!-- TO DO: Add collision tag -->
+        
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
                 <sphere radius="0.0352"/>
             </geometry>
         </collision>
-        <!-- TO DO: Add inertial tag -->
+        
         <inertial>
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -178,20 +171,16 @@
     </link>
 
     <!-- Joint connecting base_link and front_caster -->
-    <!-- TO DO: Set correct joint type -->
     <joint name="base_link_front_caster_joint" type="fixed">
-        <!-- TO DO: Define axis (if needed) -->
-        <!-- TO DO: Define origin -->
         <origin xyz="0.128 0 -0.0775" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
+       
         <parent link ="base_link"/>
-        <!-- TO DO: Define child -->
+        
         <child link ="front_caster"/>
     </joint>
 
     <!-- Back caster -->
     <link name="back_caster">
-        <!-- TO DO: Add visual tag -->
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -199,14 +188,14 @@
             </geometry>
             <material name="gray" />
         </visual>
-        <!-- TO DO: Add collision tag -->
+        
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
                 <sphere radius="0.0352"/>
             </geometry>
         </collision>
-        <!-- TO DO: Add inertial tag -->
+        
         <inertial>
             <mass value="2"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -217,14 +206,11 @@
     </link>
 
     <!-- Joint connecting base_link and back_caster -->
-    <!-- TO DO: Set correct joint type -->
     <joint name="base_link_back_caster_joint" type="fixed">
-        <!-- TO DO: Define axis (if needed) -->
-        <!-- TO DO: Define origin -->
         <origin xyz="-0.128 0 -0.0775" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
+        
         <parent link ="base_link"/>
-        <!-- TO DO: Define child -->
+        
         <child link ="back_caster"/>
     </joint>
 
@@ -245,12 +231,8 @@
 
     <!-- Joint connecting base_link and front_laser -->
     <joint name="base_link_front_laser_joint" type="fixed">
-        <!-- TO DO: Define axis (if needed) -->
-        <!-- TO DO: Define origin -->
         <origin xyz="0.089 0 0.0775" rpy="0 0 0"/>
-        <!-- TO DO: Define parent -->
         <parent link ="base_link"/>
-        <!-- TO DO: Define child -->
         <child link ="laser_link"/>
     </joint>
 
@@ -433,9 +415,7 @@
             <surface>
                 <friction>
                     <ode>
-                        <!-- TODO: Define mu (first friction coefficient) -->
                         <mu>0.8</mu>
-                        <!-- TODO: Define mu2 (second friction coefficient) -->
                         <mu2>0.8</mu2>
                     </ode>
                 </friction>
@@ -449,9 +429,7 @@
             <surface>
                 <friction>
                     <ode>
-                        <!-- TODO: Define mu (first friction coefficient) -->
                         <mu>0.8</mu>
-                        <!-- TODO: Define mu2 (second friction coefficient) -->
                         <mu2>0.8</mu2>
                     </ode>
                 </friction>
@@ -473,9 +451,7 @@
             <surface>
                 <friction>
                     <ode>
-                        <!-- TODO: Define mu (first friction coefficient) -->
                         <mu>0.1</mu>
-                        <!-- TODO: Define mu2 (second friction coefficient) -->
                         <mu2>0.1</mu2>
                     </ode>
                 </friction>
@@ -489,9 +465,7 @@
             <surface>
                 <friction>
                     <ode>
-                        <!-- TODO: Define mu (first friction coefficient) -->
                         <mu>0.1</mu>
-                        <!-- TODO: Define mu2 (second friction coefficient) -->
                         <mu2>0.1</mu2>
                     </ode>
                 </friction>
