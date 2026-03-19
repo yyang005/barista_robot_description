@@ -12,7 +12,7 @@ find_package(xacro REQUIRED)
 find_package(tf2_ros REQUIRED)
 
 install(
-  DIRECTORY launch urdf config meshes worlds
+  DIRECTORY launch urdf config meshes worlds xacro
   DESTINATION share/${PROJECT_NAME}
 )
 

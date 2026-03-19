@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="caster_wheel" params="wheel_name">
+        <link name="${wheel_name}">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0352"/>
+            </geometry>
+            <material name="gray" />
+        </visual>
+        
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.0352"/>
+            </geometry>
+        </collision>
+        
+        <inertial>
+            <mass value="2"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <!-- ixx="${m*r*r*2/5}" ixy="0" ixz="0"
+                     iyy="${m*r*r*2/5}" iyz="0"
+                     izz="${m*r*r*2/5}"-->
+            <inertia ixx="0.000991232" ixy="0" ixz="0"
+                     iyy="0.000991232" iyz="0"
+                     izz="0.000991232"/>
+        </inertial>
+    </link>
+    </xacro:macro>
+</robot>

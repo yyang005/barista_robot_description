@@ -14,9 +14,9 @@ def generate_launch_description():
     package_directory = get_package_share_directory(package_description)
 
     # Load URDF File #
-    urdf_file = 'barista_robot_model.urdf'
-    robot_desc_path = os.path.join(package_directory, "urdf", urdf_file)
-    print("URDF Loaded !")
+    # urdf_file = 'barista_robot_model.urdf'
+    xacro_file = 'barista_robot_model.urdf.xacro'
+    robot_desc_path = os.path.join(package_directory, "xacro", xacro_file)
 
     # Robot State Publisher (RSP) #
     robot_state_publisher_node = Node(

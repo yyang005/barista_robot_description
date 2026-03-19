@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="barista_robot">
+
+    <!-- Include macro file of other links -->
+    <xacro:include filename="$(find barista_robot_description)/xacro/drive_wheel.xacro" />
+    <xacro:include filename="$(find barista_robot_description)/xacro/caster_wheel.xacro" />
+    <xacro:include filename="$(find barista_robot_description)/xacro/standoff_rod.xacro" />
+    <xacro:include filename="$(find barista_robot_description)/xacro/cup_holder_tray.xacro" />
+    <!-- Include gazebo tags -->
+    <xacro:include filename="$(find barista_robot_description)/xacro/barista_robot_gazebo.xacro" />
+
+    <material name="blue">
+        <color rgba="0 0 1 1"/>
+    </material>
+    <material name="gray">
+        <color rgba="0.40 0.40 0.40 1"/>
+    </material>
+
+    <!-- Base footprint link -->
+    <link name="base_footprint">
+    </link>
+
+    <!-- Base link -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.178" length="0.155"/>
+            </geometry>
+            <material name="blue" />
+        </visual>
+        
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.178" length="0.155"/>
+            </geometry>
+        </collision>
+        
+        <inertial>
+            <mass value="15"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <!--
+            ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+                     iyy="${m*(3*r*r+h*h)/12}" iyz="0"
+                     izz="${m*r*r/2}"
+            -->
+            <inertia ixx="0.14884624999999999" ixy="0" ixz="0"
+                     iyy="0.14884624999999999" iyz="0"
+                     izz="0.23762999999999998"
+            />
+        </inertial>
+    </link>
+
+    <joint name="base_link_base_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+    </joint>
+
+    <!--Left wheel-->
+    <xacro:drive_wheel wheel_name="left_wheel"/> 
+    <!-- Joint connecting base_link and left_wheel -->
+    <joint name="base_link_left_wheel_joint" type="continuous">
+        <axis xyz="0 1 0" />
+        
+        <origin xyz="0 0.128 -0.0775" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/>
+        
+        <child link ="left_wheel"/>
+    </joint>
+
+    <!-- Right wheel -->
+    <xacro:drive_wheel wheel_name="right_wheel"/>
+     <!-- Joint connecting base_link and right_wheel -->
+    <joint name="base_link_right_wheel_joint" type="continuous">
+        <!-- TO DO: Define axis (if needed) -->
+        <axis xyz="0 1 0" />
+        
+        <origin xyz="0 -0.128 -0.0775" rpy="0 0 0"/>
+       
+        <parent link ="base_link"/>
+        
+        <child link ="right_wheel"/>
+    </joint>
+
+    <!-- Front Caster wheel -->
+    <xacro:caster_wheel wheel_name="front_caster"/>
+     <!-- Joint connecting base_link and front_caster -->
+    <joint name="base_link_front_caster_joint" type="fixed">
+        <origin xyz="0.128 0 -0.0775" rpy="0 0 0"/>
+       
+        <parent link ="base_link"/>
+        
+        <child link ="front_caster"/>
+    </joint>
+
+    <!-- Back Caster wheel -->
+    <xacro:caster_wheel wheel_name="back_caster"/>
+     <!-- Joint connecting base_link and back_caster -->
+    <joint name="base_link_back_caster_joint" type="fixed">
+        <origin xyz="-0.128 0 -0.0775" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/>
+        
+        <child link ="back_caster"/>
+    </joint>
+
+    <!-- four standoff rods links -->
+    <xacro:standoff_rod rod_name="left_front_rod"/>
+    <xacro:standoff_rod rod_name="right_front_rod"/>
+    <xacro:standoff_rod rod_name="left_back_rod"/>
+    <xacro:standoff_rod rod_name="right_back_rod"/>
+
+    <joint name="base_link_left_front_rod" type="fixed">
+        <origin xyz="0.059 0.128 0.1875" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/> 
+       
+        <child link ="left_front_rod"/>
+    </joint>
+    <joint name="base_link_right_front_rod" type="fixed">
+        <origin xyz="0.059 -0.128 0.1875" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/>
+       
+        <child link ="right_front_rod"/>
+    </joint>
+    <joint name="base_link_left_back_rod" type="fixed">
+        <origin xyz="-0.059 0.128 0.1875" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/>
+       
+        <child link ="left_back_rod"/>
+    </joint>
+    <joint name="base_link_right_back_rod" type="fixed">
+        <origin xyz="-0.059 -0.128 0.1875" rpy="0 0 0"/>
+        
+        <parent link ="base_link"/>
+       
+        <child link ="right_back_rod"/>
+    </joint>
+
+    <!-- Top cup holder tray -->
+    <xacro:cup_holder_tray link_name="top_tray"/>
+    <joint name="left_front_rod_tray" type="fixed">
+        <origin xyz="0 0 0.11" rpy="0 0 0"/>
+        
+        <parent link ="left_front_rod"/>
+       
+        <child link ="top_tray"/>
+    </joint>
+
+    <link name="laser_link">
+        <visual>    
+            <origin rpy="0 0 0" xyz="0 0 0" />    
+            <geometry>
+                <mesh filename="package://barista_robot_description/meshes/slamtec_rplidar_s1.dae" scale="1 1 1"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <box size="0.05 0.05 0.05"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint connecting base_link and front_laser -->
+    <joint name="base_link_front_laser_joint" type="fixed">
+        <origin xyz="0.089 0 0.0775" rpy="0 0 0"/>
+        <parent link ="base_link"/>
+        <child link ="laser_link"/>
+    </joint>
+    
+</robot>

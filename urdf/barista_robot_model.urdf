@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<robot name="rb1_robot">
+<robot name="barista_robot">
     <material name="blue">
         <color rgba="0 0 1 1"/>
     </material>

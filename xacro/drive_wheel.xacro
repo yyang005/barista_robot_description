@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name = "drive_wheel" params="wheel_name">
+        <link name="${wheel_name}">
+            <visual>
+                <origin xyz="0 0 0" rpy="1.57 0 0"/>
+                <geometry>
+                    <cylinder radius="0.0352" length="0.0206"/>
+                </geometry>
+                <material name="gray" />
+            </visual>
+        
+            <collision>
+                <geometry>
+                    <cylinder radius="0.0352" length="0.0206"/>
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+            </collision>
+            
+            <inertial>
+                <mass value="3"/>
+                <origin xyz="0 0 0" rpy="1.57 0 0"/>
+                <!-- ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+                        iyy="${m*(3*r*r+h*h)/12}" iyz="0"
+                        izz="${m*r*r/2}"
+                -->
+                <inertia ixx="0.00103537" ixy="0" ixz="0"
+                        iyy="0.00103537" iyz="0"
+                        izz="0.00185856"
+                />
+            </inertial>
+        </link>
+    </xacro:macro>
+    
+</robot>
