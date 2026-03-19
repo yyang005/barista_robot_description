@@ -91,44 +91,4 @@
         </plugin>
     </gazebo>
 
-    <!-- Laser Scanner Plugin -->
-    <gazebo>
-        <plugin
-        filename="gz-sim-sensors-system"
-        name="gz::sim::systems::Sensors">
-        <!-- use ogre2 if ogre v2.x is installed, otherwise use ogre -->
-        <render_engine>ogre2</render_engine>
-        </plugin>
-    </gazebo>
-
-    <gazebo reference="laser_link">
-        <sensor type="gpu_lidar" name="gpu_lidar">
-            <pose relative_to='laser_link'>0 0 0 0 0 0</pose>
-            <always_on>1</always_on>
-            <visualize>true</visualize>
-            <update_rate>10</update_rate>
-            <topic>scan</topic>
-            
-            <ray>
-                <scan>
-                    <horizontal>
-                        <samples>720</samples>
-                        <resolution>1</resolution>
-                        <min_angle>-1.570796</min_angle>
-                        <max_angle>1.570796</max_angle>
-                    </horizontal>
-                </scan>
-                <range>
-                    <min>0.20</min>
-                    <max>10.0</max>
-                    <resolution>0.01</resolution>
-                </range>
-                <noise>
-                    <type>gaussian</type>
-                    <mean>0.0</mean>
-                    <stddev>0.01</stddev>
-                </noise>
-            </ray>
-        </sensor>
-    </gazebo>
 </robot>
