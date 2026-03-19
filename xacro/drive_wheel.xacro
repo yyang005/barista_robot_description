@@ -18,18 +18,8 @@
                 <origin xyz="0 0 0" rpy="1.57 0 0" />
             </collision>
             
-            <inertial>
-                <mass value="3"/>
-                <origin xyz="0 0 0" rpy="1.57 0 0"/>
-                <!-- ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
-                        iyy="${m*(3*r*r+h*h)/12}" iyz="0"
-                        izz="${m*r*r/2}"
-                -->
-                <inertia ixx="0.00103537" ixy="0" ixz="0"
-                        iyy="0.00103537" iyz="0"
-                        izz="0.00185856"
-                />
-            </inertial>
+            <xacro:cylinder_inertia m="3" r="0.0352" h="0.0206"
+                                o_xyz="0 0 0" o_rpy="1.57 0 0"/>
         </link>
     </xacro:macro>
     

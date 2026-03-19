@@ -5,13 +5,13 @@
         <xacro:if value="${include_laser}">
             <link name="laser_link">
                 <visual>    
-                    <origin rpy="0 0 0" xyz="0 0 0" />    
+                    <origin rpy="0 0 3.14" xyz="0 0 0" />    
                     <geometry>
                         <mesh filename="package://barista_robot_description/meshes/slamtec_rplidar_s1.dae" scale="1 1 1"/>
                     </geometry>
                 </visual>
                 <collision>
-                    <origin rpy="0 0 0" xyz="0 0 0"/>
+                    <origin rpy="0 0 3.14" xyz="0 0 0"/>
                     <geometry>
                         <box size="0.05 0.05 0.05"/>
                     </geometry>
